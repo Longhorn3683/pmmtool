@@ -26,8 +26,8 @@ jobs:
       run: ./gradlew build
 
     - name: Build App
-        run: |
-          bash ./gradlew assembleDebug
+      run: |
+        bash ./gradlew assembleDebug
 
     - name: Move files
       run: |
