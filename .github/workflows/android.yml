@@ -24,3 +24,33 @@ jobs:
       run: chmod +x gradlew
     - name: Build with Gradle
       run: ./gradlew build
+
+    - name: Build App
+        run: |
+          bash ./gradlew assembleDebug
+
+    - name: Move files
+      run: |
+        mv app/build/outputs/apk/debug/app-debug.apk app-debug.apk
+
+    - name: Build Changelog
+      if: ${{ github.event.head_commit.message != '' }}
+      id: changelog
+      uses: ardalanamini/auto-changelog@v3
+      with:
+        mention-authors: false
+        mention-new-contributors: false
+        include-compare: false
+        semver: false
+
+    - name: Upload Artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: app-debug
+        path: app-debug.apk
+
+    - uses: ncipollo/release-action@v1
+      with:
+        artifacts: "*.apk"
+        token: ${{ github.token }}
+        generateReleaseNotes: true
